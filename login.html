@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RebaNow · Login</title>
+  <!-- Fonts & Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz@14..32&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: #0a0a0a;
+      background-image: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMzAwIj48ZmlsdGVyIGlkPSJmIj48ZmVUdXJidWxlbmNlIHR5cGU9ImZyYWN0YWxOb2lzZSIgYmFzZUZyZXF1ZW5jeT0iLjc0IiBudW1PY3RhdmVzPSIzIiAvPjwvZmlsdGVyPjxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbHRlcj0idXJsKCNmKSIgb3BhY2l0eT0iMC4wNCIgLz48L3N2Zz4=');
+      color: #fff;
+      font-family: 'Inter', sans-serif;
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+
+    /* Glass card */
+    .login-card {
+      background: rgba(20,20,20,0.7);
+      backdrop-filter: blur(15px);
+      -webkit-backdrop-filter: blur(15px);
+      border: 1px solid rgba(255,255,255,0.05);
+      border-radius: 32px;
+      padding: 2.5rem;
+      width: 100%;
+      max-width: 420px;
+      box-shadow: 0 25px 50px -12px rgba(0,0,0,0.8);
+    }
+
+    .logo {
+      font-size: 2.5rem;
+      font-weight: 900;
+      color: #ff1a1a;
+      text-transform: uppercase;
+      letter-spacing: -1px;
+      text-align: center;
+      margin-bottom: 0.5rem;
+      text-shadow: 0 0 10px rgba(255,26,26,0.5);
+    }
+
+    .subtitle {
+      text-align: center;
+      color: #b3b3b3;
+      margin-bottom: 2rem;
+      font-size: 0.95rem;
+    }
+
+    .form-group {
+      margin-bottom: 1.5rem;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 0.5rem;
+      color: #ff1a1a;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+
+    .form-group input {
+      width: 100%;
+      background: rgba(0,0,0,0.4);
+      border: 1px solid #333;
+      border-radius: 60px;
+      padding: 0.9rem 1.2rem;
+      color: white;
+      font-size: 1rem;
+      transition: border 0.2s, box-shadow 0.2s;
+    }
+
+    .form-group input:focus {
+      outline: none;
+      border-color: #ff1a1a;
+      box-shadow: 0 0 0 3px rgba(255,26,26,0.2);
+    }
+
+    .forgot-link {
+      text-align: right;
+      margin-bottom: 1.5rem;
+    }
+    .forgot-link a {
+      color: #b3b3b3;
+      text-decoration: none;
+      font-size: 0.85rem;
+      transition: color 0.2s;
+    }
+    .forgot-link a:hover {
+      color: #ff1a1a;
+    }
+
+    .login-btn {
+      background: #ff1a1a;
+      border: none;
+      color: white;
+      font-weight: 800;
+      padding: 1rem;
+      border-radius: 60px;
+      font-size: 1.1rem;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+      width: 100%;
+      margin-bottom: 1.5rem;
+    }
+    .login-btn:hover {
+      transform: scale(1.02);
+      box-shadow: 0 10px 20px rgba(255,26,26,0.4);
+    }
+
+    .back-home {
+      text-align: center;
+    }
+    .back-home a {
+      color: #b3b3b3;
+      text-decoration: none;
+      font-size: 0.9rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      transition: color 0.2s;
+    }
+    .back-home a:hover {
+      color: #ff1a1a;
+    }
+
+    hr {
+      border: none;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, #ff1a1a, transparent);
+      margin: 1.5rem 0;
+    }
+
+
+    /* Simple responsive */
+    @media (max-width: 480px) {
+      .login-card {
+        padding: 1.8rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="login-card">
+    <div class="logo">RebaNow</div>
+    <div class="subtitle">Sign in to manage uploads</div>
+
+    <form id="loginForm">
+      <div class="form-group">
+        <label>Email or username</label>
+        <input type="text" placeholder="admin@rebanow.rw" required>
+      </div>
+
+      <div class="form-group">
+        <label>Password</label>
+        <input type="password" placeholder="••••••••" required>
+      </div>
+
+      <div class="forgot-link">
+        <a href="#">Forgot password?</a>
+      </div>
+
+      <button type="submit" class="login-btn">Sign in</button>
+
+      <hr>
+    </form>
+  </div>
+
+  <script src="js/adminApi.js"></script>
+  <script>
+    // Redirect if already logged in
+    if (AdminAPI.isLoggedIn()) {
+      window.location.href = 'dashboard.html';
+    }
+
+    document.getElementById('loginForm').addEventListener('submit', async function(e) {
+      e.preventDefault();
+
+      const email = this.querySelector('input[type="text"]').value.trim();
+      const password = this.querySelector('input[type="password"]').value;
+      const btn = this.querySelector('.login-btn');
+
+      if (!email || !password) {
+        alert('Please enter email and password.');
+        return;
+      }
+
+      btn.textContent = 'Signing in...';
+      btn.disabled = true;
+
+      try {
+        const result = await AdminAPI.login(email, password);
+        if (result.success) {
+          window.location.href = 'dashboard.html';
+        }
+      } catch (error) {
+        alert('Login failed: ' + error.message);
+        btn.textContent = 'Sign in';
+        btn.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>
