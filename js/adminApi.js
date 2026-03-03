@@ -30,7 +30,7 @@ const AdminAPI = {
     if (data.success) { this.setToken(data.data.token); localStorage.setItem('rebanow_admin_user', JSON.stringify(data.data.user)); }
     return data;
   },
-  logout() { this.removeToken(); window.location.href = 'login.html'; },
+  logout() { this.removeToken(); window.location.href = 'index.html'; },
   async getStats() { return this.request('/dashboard/stats'); },
 
   // Upload poster to Cloudinary
