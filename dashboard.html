@@ -610,50 +610,24 @@
       submitBtn.disabled = true;
       
       try {
-        // Upload poster first if we have a file - using XHR for mobile reliability
+        // Upload poster first if we have a file - using AdminAPI for correct URL
         if (posterFile) {
-          console.log('Uploading poster to Cloudinary with XHR...');
+          console.log('Uploading poster to Cloudinary...');
           
-          const token = AdminAPI.getToken();
-          const formData = new FormData();
-          formData.append('poster', posterFile);
-          
-          await new Promise((resolve, reject) => {
-            const xhr = new XMLHttpRequest();
-            xhr.open('POST', '/api/admin/upload/poster');
-            xhr.setRequestHeader('Authorization', 'Bearer ' + token);
-            xhr.timeout = 180000; // 3 minute timeout
+          try {
+            const uploadResult = await AdminAPI.uploadPoster(posterFile);
             
-            xhr.onload = function() {
-              if (xhr.status >= 200 && xhr.status < 300) {
-                try {
-                  const uploadResult = JSON.parse(xhr.responseText);
-                  if (uploadResult.success) {
-                    posterUrl = uploadResult.data.url;
-                    console.log('Poster URL:', posterUrl);
-                    console.log('Upload complete with XHR, proceeding...');
-                    resolve(uploadResult);
-                  } else {
-                    reject(new Error(uploadResult.error?.message || 'Upload failed'));
-                  }
-                } catch (e) {
-                  reject(new Error('Invalid upload response'));
-                }
-              } else {
-                reject(new Error('Upload failed: ' + xhr.status));
-              }
-            };
-            
-            xhr.onerror = function() {
-              reject(new Error('Network error during upload'));
-            };
-            
-            xhr.ontimeout = function() {
-              reject(new Error('Upload timed out'));
-            };
-            
-            xhr.send(formData);
-          });
+            if (uploadResult && uploadResult.success) {
+              posterUrl = uploadResult.data.url;
+              console.log('Poster URL:', posterUrl);
+              console.log('Upload complete, proceeding...');
+            } else {
+              throw new Error(uploadResult?.error?.message || 'Upload failed');
+            }
+          } catch (uploadError) {
+            console.error('Upload error:', uploadError);
+            throw uploadError;
+          }
         } else {
           console.log('No poster file, using existing posterUrl:', posterUrl);
         }
@@ -663,8 +637,8 @@
           throw new Error('No poster URL available - upload may have failed');
         }
         
-        // Create movie in database
-        console.log('=== STARTING CREATE MOVIE FETCH ===');
+        // Create movie in database - using AdminAPI
+        console.log('=== STARTING CREATE MOVIE ===');
         console.log('Creating movie with posterUrl:', posterUrl);
         const movieData = { 
           title: title, 
@@ -678,54 +652,20 @@
         
         console.log('Movie data:', movieData);
         
-        // Use XMLHttpRequest for more reliable mobile behavior
-        const token = AdminAPI.getToken();
-        console.log('Using token:', token ? 'YES' : 'NO');
+        const result = await AdminAPI.createMovie(movieData);
+        console.log('Result:', result);
         
-        return new Promise((resolve, reject) => {
-          const xhr = new XMLHttpRequest();
-          xhr.open('POST', '/api/admin/movies');
-          xhr.setRequestHeader('Content-Type', 'application/json');
-          xhr.setRequestHeader('Authorization', 'Bearer ' + token);
-          xhr.timeout = 30000; // 30 second timeout
-          
-          xhr.onload = function() {
-            console.log('Response status:', xhr.status);
-            if (xhr.status >= 200 && xhr.status < 300) {
-              try {
-                const result = JSON.parse(xhr.responseText);
-                console.log('Result:', result);
-                if (result && result.success) { 
-                  alert('Movie published successfully!'); 
-                  document.getElementById('titleInput').value = '';
-                  document.getElementById('descriptionInput').value = '';
-                  document.getElementById('videoIdInput').value = '';
-                  document.getElementById('translatorInput').value = '';
-                  clearPoster(); 
-                  loadDashboard(); 
-                  resolve(result);
-                } else {
-                  alert('Failed: ' + (result?.error?.message || 'Unknown error'));
-                  reject(new Error(result?.error?.message || 'Failed'));
-                }
-              } catch (e) {
-                reject(new Error('Invalid response'));
-              }
-            } else {
-              reject(new Error('Request failed: ' + xhr.status));
-            }
-          };
-          
-          xhr.onerror = function() {
-            reject(new Error('Network error'));
-          };
-          
-          xhr.ontimeout = function() {
-            reject(new Error('Request timed out'));
-          };
-          
-          xhr.send(JSON.stringify(movieData));
-        });
+        if (result && result.success) { 
+          alert('Movie published successfully!'); 
+          document.getElementById('titleInput').value = '';
+          document.getElementById('descriptionInput').value = '';
+          document.getElementById('videoIdInput').value = '';
+          document.getElementById('translatorInput').value = '';
+          clearPoster(); 
+          loadDashboard(); 
+        } else {
+          alert('Failed: ' + (result?.error?.message || 'Unknown error'));
+        }
       } catch (error) { 
         console.error('Error:', error);
         console.error('Error name:', error.name);
