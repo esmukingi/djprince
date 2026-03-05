@@ -15,14 +15,46 @@ const AdminAPI = {
     try {
       const base = isPublic ? PUBLIC_API_BASE : ADMIN_API_BASE;
       const url = `${base}${endpoint}`;
+      console.log('API Request:', options.method || 'GET', url);
       const headers = { 'Content-Type': 'application/json', ...options.headers };
-      if (!isPublic) { const token = this.getToken(); if (token) headers['Authorization'] = `Bearer ${token}`; }
+      if (!isPublic) {
+        const token = this.getToken();
+        if (token) headers['Authorization'] = `Bearer ${token}`;
+      }
       const response = await fetch(url, { ...options, headers });
-      const data = await response.json();
-      if (response.status === 401) { this.removeToken(); window.location.href = 'login.html'; return; }
-      if (!response.ok) throw new Error(data.error?.message || `HTTP ${response.status}`);
+      
+      // Get response text first to debug
+      const responseText = await response.text();
+      console.log('Raw response:', responseText);
+      
+      let data;
+      try {
+        data = JSON.parse(responseText);
+      } catch (e) {
+        console.error('Failed to parse JSON:', responseText);
+        throw new Error(`Invalid JSON response: ${responseText.substring(0, 100)}`);
+      }
+      
+      console.log('API Response:', response.status, data);
+      
+      if (response.status === 401) {
+        this.removeToken();
+        window.location.href = 'login.html';
+        return;
+      }
+      
+      if (!response.ok) {
+        console.error('API Error:', data);
+        // Handle different error response formats
+        const errorMessage = data?.error?.message || data?.message || data?.error || `HTTP ${response.status}`;
+        throw new Error(errorMessage);
+      }
+      
       return data;
-    } catch (error) { console.error(`Admin API Error [${endpoint}]:`, error.message); throw error; }
+    } catch (error) {
+      console.error(`Admin API Error [${endpoint}]:`, error.message);
+      throw error;
+    }
   },
 
   async login(email, password) {
@@ -33,24 +65,58 @@ const AdminAPI = {
   logout() { this.removeToken(); window.location.href = 'index.html'; },
   async getStats() { return this.request('/dashboard/stats'); },
 
-  // Upload poster to Cloudinary
-  async uploadPoster(file) {
-    const formData = new FormData();
-    formData.append('poster', file);
-    const token = this.getToken();
-    const response = await fetch(`${ADMIN_API_BASE}/upload/poster`, {
-      method: 'POST',
-      headers: { 'Authorization': `Bearer ${token}` },
-      body: formData,
+  // Upload poster to Cloudinary - using XMLHttpRequest for reliability
+  uploadPoster(file) {
+    return new Promise((resolve, reject) => {
+      const xhr = new XMLHttpRequest();
+      const formData = new FormData();
+      formData.append('poster', file);
+      
+      xhr.open('POST', `${ADMIN_API_BASE}/upload/poster`);
+      xhr.setRequestHeader('Authorization', `Bearer ${this.getToken()}`);
+      
+      // Set timeout to 3 minutes (180000ms) for large uploads
+      xhr.timeout = 180000;
+      
+      xhr.onload = function() {
+        if (xhr.status >= 200 && xhr.status < 300) {
+          try {
+            const data = JSON.parse(xhr.responseText);
+            resolve(data);
+          } catch (e) {
+            reject(new Error('Invalid response'));
+          }
+        } else {
+          reject(new Error('Upload failed: ' + xhr.status));
+        }
+      };
+      
+      xhr.onerror = function() {
+        reject(new Error('Network error'));
+      };
+      
+      xhr.ontimeout = function() {
+        reject(new Error('Upload timed out - please try again'));
+      };
+      
+      xhr.send(formData);
     });
-    const data = await response.json();
-    if (!response.ok) throw new Error(data.error?.message || 'Upload failed');
-    return data;
   },
 
   async getMovies(params = {}) { const query = new URLSearchParams(params).toString(); return this.request(`/movies?${query}`); },
   async getMovie(id) { return this.request(`/movies/${id}`); },
-  async createMovie(movieData) { return this.request('/movies', { method: 'POST', body: JSON.stringify(movieData) }); },
+  async createMovie(movieData) {
+    console.log('=== AdminAPI.createMovie called ===');
+    console.log('Movie data:', JSON.stringify(movieData, null, 2));
+    try {
+      const result = await this.request('/movies', { method: 'POST', body: JSON.stringify(movieData) });
+      console.log('=== AdminAPI.createMovie result ===', result);
+      return result;
+    } catch (error) {
+      console.error('=== AdminAPI.createMovie error ===', error);
+      throw error;
+    }
+  },
   async updateMovie(id, movieData) { return this.request(`/movies/${id}`, { method: 'PUT', body: JSON.stringify(movieData) }); },
   async deleteMovie(id) { return this.request(`/movies/${id}`, { method: 'DELETE' }); },
   async getCategories() { return this.request('/categories', {}, true); },

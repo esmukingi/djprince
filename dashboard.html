@@ -17,8 +17,6 @@
       font-family: 'Inter', sans-serif;
       line-height: 1.6;
     }
-
-    /* Navbar */
     .navbar {
       position: sticky;
       top: 0;
@@ -54,15 +52,13 @@
       align-items: center;
       gap: 0.5rem;
       transition: all 0.2s;
-      min-height: 44px; /* touch target */
+      min-height: 44px;
     }
     .logout-btn:hover {
       background: #ff1a1a;
       border-color: #ff1a1a;
       transform: scale(1.02);
     }
-
-    /* Main container – responsive grid */
     .container {
       max-width: 1400px;
       margin: 0 auto;
@@ -71,8 +67,6 @@
       grid-template-columns: 250px 1fr;
       gap: clamp(1rem, 3vw, 2rem);
     }
-
-    /* Sidebar */
     .sidebar {
       display: flex;
       flex-direction: column;
@@ -117,10 +111,8 @@
       transform: translateX(4px);
     }
     .sidebar-nav a i { width: 20px; font-size: 1.2rem; }
-
-    /* Main content */
     .main-content {
-      min-width: 0; /* prevent overflow */
+      min-width: 0;
     }
     .dashboard-header h1 {
       font-size: clamp(2rem, 6vw, 2.5rem);
@@ -131,8 +123,6 @@
       color: #b3b3b3;
       font-size: clamp(0.9rem, 2vw, 1rem);
     }
-
-    /* Stats row – auto‑fit grid */
     .stats-row {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
@@ -163,15 +153,11 @@
       font-size: clamp(0.7rem, 1.5vw, 0.8rem);
       letter-spacing: 0.5px;
     }
-
-    /* Upload grid */
     .upload-grid {
       display: grid;
       grid-template-columns: 1.5fr 1fr;
       gap: 2rem;
     }
-
-    /* Cards */
     .upload-card, .recent-card {
       background: rgba(20,20,20,0.7);
       backdrop-filter: blur(10px) saturate(180%);
@@ -186,8 +172,6 @@
       margin-top: 0;
       margin-bottom: 1.5rem;
     }
-
-    /* Form elements */
     .form-group { margin-bottom: 1.5rem; }
     .form-group label {
       display: block;
@@ -222,8 +206,6 @@
       grid-template-columns: 1fr 1fr;
       gap: 1rem;
     }
-
-    /* File upload */
     .file-upload {
       background: #1a1a1a;
       border: 2px dashed #444;
@@ -286,8 +268,6 @@
       transition: background 0.2s;
     }
     .preview-item .remove:hover { background: #ff1a1a; }
-
-    /* Submit button */
     .submit-btn {
       background: #ff1a1a;
       border: none;
@@ -307,8 +287,6 @@
       box-shadow: 0 15px 30px -5px rgba(255,26,26,0.5);
     }
     .submit-btn:disabled { opacity: 0.5; cursor: not-allowed; }
-
-    /* Recent movies */
     .recent-header {
       display: flex;
       justify-content: space-between;
@@ -359,7 +337,6 @@
       font-size: 0.7rem;
       color: #b3b3b3;
     }
-
     .btn-glass {
       width: 100%;
       padding: 0.9rem;
@@ -376,8 +353,6 @@
       background: rgba(255,26,26,0.2);
       border-color: #ff1a1a;
     }
-
-    /* Modal */
     #subscribersModal {
       display: none;
       position: fixed;
@@ -399,62 +374,31 @@
       overflow: auto;
       box-shadow: 0 30px 60px rgba(0,0,0,0.7);
     }
-
-    /* ===== RESPONSIVE BREAKPOINTS ===== */
     @media (max-width: 1000px) {
-      .container {
-        grid-template-columns: 1fr; /* sidebar becomes top row */
-      }
-      .sidebar {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      }
+      .container { grid-template-columns: 1fr; }
+      .sidebar { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
     }
-
     @media (max-width: 700px) {
-      .sidebar {
-        grid-template-columns: 1fr; /* stack cards */
-      }
-      .sidebar-nav {
-        flex-direction: row;
-        flex-wrap: wrap;
-        justify-content: center;
-      }
-      .sidebar-nav a {
-        flex: 1 0 auto;
-        justify-content: center;
-        padding: 0.8rem 0.5rem;
-      }
-      .sidebar-nav a span { display: none; } /* icons only on small tablets */
+      .sidebar { grid-template-columns: 1fr; }
+      .sidebar-nav { flex-direction: row; flex-wrap: wrap; justify-content: center; }
+      .sidebar-nav a { flex: 1 0 auto; justify-content: center; padding: 0.8rem 0.5rem; }
+      .sidebar-nav a span { display: none; }
       .sidebar-nav a i { margin: 0; font-size: 1.5rem; }
     }
-
     @media (max-width: 550px) {
       .navbar { padding: 0.5rem 1rem; }
-      .logout-btn span { display: none; } /* hide "Logout" text, keep icon */
+      .logout-btn span { display: none; }
       .logout-btn i { font-size: 1.3rem; }
-
       .stats-row { gap: 0.7rem; }
-
-      .upload-grid { grid-template-columns: 1fr; } /* stack forms and recent */
-
-      .form-row { grid-template-columns: 1fr; } /* stack category/status */
-
-      .recent-grid { grid-template-columns: repeat(2, 1fr); } /* 2 columns on phones */
-
-      .sidebar-nav a { padding: 1rem; }
-      .sidebar-nav a span { display: none; } /* keep icons only */
+      .upload-grid { grid-template-columns: 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+      .recent-grid { grid-template-columns: repeat(2, 1fr); }
     }
-
     @media (max-width: 380px) {
-      .recent-grid { grid-template-columns: 1fr; } /* single column */
+      .recent-grid { grid-template-columns: 1fr; }
       .stat-card .number { font-size: 1.8rem; }
     }
-
-    /* improve touch targets */
-    button, a, .file-upload, .see-all, .preview-item .remove {
-      touch-action: manipulation;
-    }
+    button, a, .file-upload, .see-all, .preview-item .remove { touch-action: manipulation; }
   </style>
 </head>
 <body>
@@ -463,7 +407,6 @@
     <div class="logout-btn" id="logoutBtn"><i class="fas fa-sign-out-alt"></i> <span>Logout</span></div>
   </nav>
   <main class="container">
-    <!-- Sidebar -->
     <aside class="sidebar">
       <div class="sidebar-card">
         <h3>Menu</h3>
@@ -481,8 +424,6 @@
         </div>
       </div>
     </aside>
-
-    <!-- Main Content -->
     <div class="main-content">
       <div class="dashboard-header">
         <h1>Uploader Dashboard</h1>
@@ -497,7 +438,7 @@
       <div class="upload-grid">
         <div class="upload-card">
           <h2>Add New Movie</h2>
-          <form id="uploadForm">
+          <div id="uploadForm">
             <div class="form-group">
               <label>Movie Title *</label>
               <input type="text" id="titleInput" placeholder="e.g. Black Panther: Wakanda Forever" required>
@@ -527,18 +468,17 @@
               <label>YouTube Video ID *</label>
               <input type="text" id="videoIdInput" placeholder="e.g. dQw4w9WgXcQ" required>
             </div>
-            <button type="submit" class="submit-btn" id="submitBtn"><i class="fas fa-upload"></i> Publish Movie</button>
-          </form>
-          <!-- File upload section - placed OUTSIDE the form -->
-          <div class="form-group" style="margin-top:1.5rem;">
-            <label>Poster Image *</label>
-            <div class="file-upload" id="posterUpload">
-              <i class="fas fa-cloud-upload-alt"></i>
-              <p>Click to upload poster image</p>
-              <input type="file" id="posterInput" accept="image/*">
+            <div class="form-group" style="margin-top:1.5rem;">
+              <label>Poster Image *</label>
+              <div class="file-upload" id="posterUpload">
+                <i class="fas fa-cloud-upload-alt"></i>
+                <p>Click to upload poster image</p>
+                <input type="file" id="posterInput" accept="image/*">
+              </div>
+              <div class="file-preview" id="posterPreview"></div>
             </div>
-            <div class="file-preview" id="posterPreview"></div>
           </div>
+          <button type="button" class="submit-btn" id="submitBtn"><i class="fas fa-upload"></i> Publish Movie</button>
         </div>
         <div class="recent-card">
           <div class="recent-header">
@@ -553,8 +493,6 @@
       </div>
     </div>
   </main>
-
-  <!-- Subscribers Modal -->
   <div id="subscribersModal">
     <div>
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1.5rem;">
@@ -567,27 +505,48 @@
 
   <script src="js/adminApi.js"></script>
   <script>
-    if (!AdminAPI.isLoggedIn()) { window.location.href = 'login.html'; }
+    // Test if function exists immediately
+    console.log('Testing publishMovie function:', typeof publishMovie);
+    
+    // Global error handler
+    window.onerror = function(msg, url, line) {
+      alert('JavaScript Error: ' + msg + ' at line ' + line);
+      return true;
+    };
+    
+    window.addEventListener('unhandledrejection', function(event) {
+      alert('Promise Error: ' + event.reason);
+    });
+    
+    // Check login
+    if (!AdminAPI.isLoggedIn()) { 
+      window.location.href = 'login.html'; 
+    }
+    
     document.getElementById('logoutBtn').addEventListener('click', () => { AdminAPI.logout(); });
+    
+    // Poster upload state
     let posterUrl = '';
     let posterFile = null;
-    const posterUpload = document.getElementById('posterUpload');
-    const posterInput = document.getElementById('posterInput');
-    const posterPreview = document.getElementById('posterPreview');
     
-    posterInput.addEventListener('change', function(e) {
-      e.preventDefault();
-      e.stopPropagation();
+    // Handle poster file selection
+    document.getElementById('posterInput').addEventListener('change', function(e) {
       const file = e.target.files[0];
       if (!file) return;
       posterFile = file;
       posterUrl = '';
-      posterPreview.innerHTML = '<div class="preview-item"><img src="" id="previewImg"><div class="remove" onclick="clearPoster()"><i class="fas fa-times"></i></div></div>';
+      
+      const preview = document.getElementById('posterPreview');
+      preview.innerHTML = '<div class="preview-item"><img src="" id="previewImg"><div class="remove" onclick="clearPoster()"><i class="fas fa-times"></i></div></div>';
+      
       const reader = new FileReader();
-      reader.onload = function(ev) { document.getElementById('previewImg').src = ev.target.result; };
+      reader.onload = function(ev) { 
+        document.getElementById('previewImg').src = ev.target.result; 
+      };
       reader.readAsDataURL(file);
-      const icon = posterUpload.querySelector('i');
-      const text = posterUpload.querySelector('p');
+      
+      const icon = document.getElementById('posterUpload').querySelector('i');
+      const text = document.getElementById('posterUpload').querySelector('p');
       icon.className = 'fas fa-check-circle';
       text.textContent = 'Image selected';
     });
@@ -595,34 +554,41 @@
     function clearPoster() { 
       posterUrl = ''; 
       posterFile = null;
-      posterInput.value = ''; 
-      posterPreview.innerHTML = ''; 
-      const icon = posterUpload.querySelector('i');
-      const text = posterUpload.querySelector('p');
+      document.getElementById('posterInput').value = ''; 
+      document.getElementById('posterPreview').innerHTML = ''; 
+      const icon = document.getElementById('posterUpload').querySelector('i');
+      const text = document.getElementById('posterUpload').querySelector('p');
       if (icon) icon.className = 'fas fa-cloud-upload-alt';
       if (text) text.textContent = 'Click to upload poster image';
     }
     
-    async function loadDashboard() {
-      try {
-        const statsRes = await AdminAPI.getStats();
-        const stats = statsRes.data;
-        document.getElementById('statTotal').textContent = stats.totalMovies;
-        document.getElementById('statViews').textContent = formatViews(stats.totalViews);
-        document.getElementById('statPending').textContent = stats.pendingMovies;
-        document.getElementById('statCategories').textContent = stats.totalCategories;
-        const catRes = await AdminAPI.getCategories();
-        const catSelect = document.getElementById('categorySelect');
-        catRes.data.forEach(c => { const opt = document.createElement('option'); opt.value = c.id; opt.textContent = c.name; catSelect.appendChild(opt); });
-        const moviesRes = await AdminAPI.getMovies({ limit: 6, sort: 'Newest First' });
-        const recentGrid = document.getElementById('recentGrid');
-        if (moviesRes.data.length === 0) { recentGrid.innerHTML = '<p style="color:#666;grid-column:1/-1;text-align:center;">No movies yet.</p>'; }
-        else { recentGrid.innerHTML = moviesRes.data.map(m => `<div class="recent-item" onclick="window.location.href='manage.html'"><img src="${m.poster_url || 'https://via.placeholder.com/120x140/1a1a1a/ff1a1a?text=No+Image'}"><div class="info"><h4>${m.title}</h4><p>${m.translator_name || 'No translator'} · ${timeAgo(m.created_at)}</p></div></div>`).join(''); }
-      } catch (error) { console.error('Load error:', error); if (error.message.includes('401')) AdminAPI.logout(); }
+    // Global flag to prevent multiple submissions
+    let isPublishing = false;
+    
+    // Prevent page refresh during upload
+    function preventRefresh(e) {
+      if (isPublishing) {
+        e.preventDefault();
+        e.stopPropagation();
+        return false;
+      }
     }
     
-    document.getElementById('uploadForm').addEventListener('submit', async function(e) {
-      e.preventDefault();
+    // Main publish function - called from event listener
+    async function publishMovie() {
+      // Prevent multiple clicks and page refresh during upload
+      if (isPublishing) {
+        console.log('Already publishing, ignoring click');
+        return;
+      }
+      
+      // Add event listeners to prevent page refresh
+      window.addEventListener('beforeunload', preventRefresh);
+      window.addEventListener('pagehide', preventRefresh);
+      
+      isPublishing = true;
+      console.log('publishMovie() called');
+      
       const title = document.getElementById('titleInput').value.trim();
       const description = document.getElementById('descriptionInput').value.trim();
       const categoryId = document.getElementById('categorySelect').value;
@@ -632,52 +598,225 @@
       
       if (!posterFile && !posterUrl) { 
         alert('Please select a poster image.'); 
-        return; 
+        return false; 
       }
       if (!title || !videoSourceId) { 
         alert('Please fill in all required fields.'); 
-        return; 
+        return false; 
       }
       
       const submitBtn = document.getElementById('submitBtn');
-      submitBtn.textContent = 'Publishing...'; submitBtn.disabled = true;
+      submitBtn.textContent = 'Publishing...'; 
+      submitBtn.disabled = true;
       
       try {
+        // Upload poster first if we have a file - using XHR for mobile reliability
         if (posterFile) {
+          console.log('Uploading poster to Cloudinary with XHR...');
+          
+          const token = AdminAPI.getToken();
           const formData = new FormData();
           formData.append('poster', posterFile);
-          const token = AdminAPI.getToken();
-          const uploadResponse = await fetch('http://localhost:3000/api/admin/upload/poster', {
-            method: 'POST',
-            headers: { 'Authorization': `Bearer ${token}` },
-            body: formData
+          
+          await new Promise((resolve, reject) => {
+            const xhr = new XMLHttpRequest();
+            xhr.open('POST', 'http://localhost:3000/api/admin/upload/poster');
+            xhr.setRequestHeader('Authorization', 'Bearer ' + token);
+            xhr.timeout = 180000; // 3 minute timeout
+            
+            xhr.onload = function() {
+              if (xhr.status >= 200 && xhr.status < 300) {
+                try {
+                  const uploadResult = JSON.parse(xhr.responseText);
+                  if (uploadResult.success) {
+                    posterUrl = uploadResult.data.url;
+                    console.log('Poster URL:', posterUrl);
+                    console.log('Upload complete with XHR, proceeding...');
+                    resolve(uploadResult);
+                  } else {
+                    reject(new Error(uploadResult.error?.message || 'Upload failed'));
+                  }
+                } catch (e) {
+                  reject(new Error('Invalid upload response'));
+                }
+              } else {
+                reject(new Error('Upload failed: ' + xhr.status));
+              }
+            };
+            
+            xhr.onerror = function() {
+              reject(new Error('Network error during upload'));
+            };
+            
+            xhr.ontimeout = function() {
+              reject(new Error('Upload timed out'));
+            };
+            
+            xhr.send(formData);
           });
-          if (!uploadResponse.ok) throw new Error('Failed to upload poster image');
-          const uploadResult = await uploadResponse.json();
-          posterUrl = uploadResult.data.url;
+        } else {
+          console.log('No poster file, using existing posterUrl:', posterUrl);
         }
+        
+        // Check if we have poster URL
+        if (!posterUrl) {
+          throw new Error('No poster URL available - upload may have failed');
+        }
+        
+        // Create movie in database
+        console.log('=== STARTING CREATE MOVIE FETCH ===');
+        console.log('Creating movie with posterUrl:', posterUrl);
         const movieData = { 
-          title, 
+          title: title, 
           description: description || null, 
           poster_url: posterUrl, 
           video_source_id: videoSourceId, 
           translator_name: translatorName || null, 
           category_id: categoryId ? parseInt(categoryId) : null, 
-          status 
+          status: status
         };
-        const result = await AdminAPI.createMovie(movieData);
-        if (result.success) { 
-          alert('Movie published successfully!'); 
-          this.reset(); 
-          clearPoster(); 
-          loadDashboard(); 
+        
+        console.log('Movie data:', movieData);
+        
+        // Use XMLHttpRequest for more reliable mobile behavior
+        const token = AdminAPI.getToken();
+        console.log('Using token:', token ? 'YES' : 'NO');
+        
+        return new Promise((resolve, reject) => {
+          const xhr = new XMLHttpRequest();
+          xhr.open('POST', 'http://localhost:3000/api/admin/movies');
+          xhr.setRequestHeader('Content-Type', 'application/json');
+          xhr.setRequestHeader('Authorization', 'Bearer ' + token);
+          xhr.timeout = 30000; // 30 second timeout
+          
+          xhr.onload = function() {
+            console.log('Response status:', xhr.status);
+            if (xhr.status >= 200 && xhr.status < 300) {
+              try {
+                const result = JSON.parse(xhr.responseText);
+                console.log('Result:', result);
+                if (result && result.success) { 
+                  alert('Movie published successfully!'); 
+                  document.getElementById('titleInput').value = '';
+                  document.getElementById('descriptionInput').value = '';
+                  document.getElementById('videoIdInput').value = '';
+                  document.getElementById('translatorInput').value = '';
+                  clearPoster(); 
+                  loadDashboard(); 
+                  resolve(result);
+                } else {
+                  alert('Failed: ' + (result?.error?.message || 'Unknown error'));
+                  reject(new Error(result?.error?.message || 'Failed'));
+                }
+              } catch (e) {
+                reject(new Error('Invalid response'));
+              }
+            } else {
+              reject(new Error('Request failed: ' + xhr.status));
+            }
+          };
+          
+          xhr.onerror = function() {
+            reject(new Error('Network error'));
+          };
+          
+          xhr.ontimeout = function() {
+            reject(new Error('Request timed out'));
+          };
+          
+          xhr.send(JSON.stringify(movieData));
+        });
+      } catch (error) { 
+        console.error('Error:', error);
+        console.error('Error name:', error.name);
+        console.error('Error message:', error.message);
+        
+        // Provide more specific error messages
+        let errorMessage = error.message;
+        if (error.name === 'AbortError') {
+          errorMessage = 'Request timed out. Please check your internet connection and try again.';
+        } else if (error.message.includes('Failed to fetch') || error.message.includes('NetworkError')) {
+          errorMessage = 'Network error. Please check your internet connection and try again.';
         }
-      } catch (error) { alert('Failed: ' + error.message); }
-      finally { submitBtn.innerHTML = '<i class="fas fa-upload"></i> Publish Movie'; submitBtn.disabled = false; }
+        
+        alert('Error: ' + errorMessage); 
+      }
+      finally { 
+        isPublishing = false;
+        // Remove the prevent refresh listeners
+        window.removeEventListener('beforeunload', preventRefresh);
+        window.removeEventListener('pagehide', preventRefresh);
+        submitBtn.innerHTML = '<i class="fas fa-upload"></i> Publish Movie'; 
+        submitBtn.disabled = false; 
+      }
+      
+      // Prevent any default behavior
+      return false;
+    }
+    
+    // Attach event listener programmatically  
+    document.getElementById('submitBtn').addEventListener('click', function(e) {
+      e.preventDefault();
+      e.stopPropagation();
+      console.log('Button click handled');
+      publishMovie();
+      return false;
     });
     
-    function formatViews(count) { if (!count) return '0'; if (count >= 1000000) return (count / 1000000).toFixed(1) + 'M'; if (count >= 1000) return (count / 1000).toFixed(1) + 'k'; return count.toString(); }
-    function timeAgo(dateStr) { if (!dateStr) return ''; const now = new Date(); const date = new Date(dateStr); const seconds = Math.floor((now - date) / 1000); if (seconds < 60) return 'just now'; if (seconds < 3600) return Math.floor(seconds / 60) + ' min ago'; if (seconds < 86400) return Math.floor(seconds / 3600) + ' hours ago'; return date.toLocaleDateString(); }
+    async function loadDashboard() {
+      try {
+        const statsRes = await AdminAPI.getStats();
+        const stats = statsRes.data;
+        document.getElementById('statTotal').textContent = stats.totalMovies;
+        document.getElementById('statViews').textContent = formatViews(stats.totalViews);
+        document.getElementById('statPending').textContent = stats.pendingMovies;
+        document.getElementById('statCategories').textContent = stats.totalCategories;
+        
+        const catRes = await AdminAPI.getCategories();
+        const catSelect = document.getElementById('categorySelect');
+        catRes.data.forEach(c => { 
+          const opt = document.createElement('option'); 
+          opt.value = c.id; 
+          opt.textContent = c.name; 
+          catSelect.appendChild(opt); 
+        });
+        
+        const moviesRes = await AdminAPI.getMovies({ limit: 6, sort: 'Newest First' });
+        const recentGrid = document.getElementById('recentGrid');
+        if (moviesRes.data.length === 0) { 
+          recentGrid.innerHTML = '<p style="color:#666;grid-column:1/-1;text-align:center;">No movies yet.</p>'; 
+        }
+        else { 
+          recentGrid.innerHTML = moviesRes.data.map(m => 
+            `<div class="recent-item" onclick="window.location.href='manage.html'">
+              <img src="${m.poster_url || 'https://via.placeholder.com/120x140/1a1a1a/ff1a1a?text=No+Image'}">
+              <div class="info"><h4>${m.title}</h4><p>${m.translator_name || 'No translator'} · ${timeAgo(m.created_at)}</p></div>
+            </div>`
+          ).join(''); 
+        }
+      } catch (error) { 
+        console.error('Load error:', error); 
+        if (error.message.includes('401')) AdminAPI.logout(); 
+      }
+    }
+    
+    function formatViews(count) { 
+      if (!count) return '0'; 
+      if (count >= 1000000) return (count / 1000000).toFixed(1) + 'M'; 
+      if (count >= 1000) return (count / 1000).toFixed(1) + 'k'; 
+      return count.toString(); 
+    }
+    
+    function timeAgo(dateStr) { 
+      if (!dateStr) return ''; 
+      const now = new Date(); 
+      const date = new Date(dateStr); 
+      const seconds = Math.floor((now - date) / 1000); 
+      if (seconds < 60) return 'just now'; 
+      if (seconds < 3600) return Math.floor(seconds / 60) + ' min ago'; 
+      if (seconds < 86400) return Math.floor(seconds / 3600) + ' hours ago'; 
+      return date.toLocaleDateString(); 
+    }
 
     document.getElementById('subscribersLink').addEventListener('click', function(e) {
       e.preventDefault();
